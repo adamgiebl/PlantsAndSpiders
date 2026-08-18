@@ -1,0 +1,26 @@
+{
+    "crawler": {
+        "cell": 226,
+        "frames": 2
+    },
+    "scout": {
+        "cell": 178,
+        "frames": 2
+    },
+    "bruiser": {
+        "cell": 334,
+        "frames": 2
+    },
+    "weaver": {
+        "cell": 256,
+        "frames": 2
+    },
+    "spitter": {
+        "cell": 246,
+        "frames": 2
+    },
+    "broodmother": {
+        "cell": 420,
+        "frames": 2
+    }
+}

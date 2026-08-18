@@ -1,127 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
-        <link rel="icon" type="image/png" href="/static/images/favicon-32x32.png" sizes="32x32" />
-        <link rel="icon" type="image/png" href="/static/images/favicon-16x16.png" sizes="16x16" />
-
-        <title>Plants and Spiders</title>
+        <meta
+            name="description"
+            content="Grow a garden at night, defend it from spiders, and turn every season into permanent upgrades."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- non-blocking: the game boots on the fallback face and swaps when Anton lands -->
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+            media="print"
+            onload="this.media='all'"
+        />
+        <noscript>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap" />
+        </noscript>
+        <link rel="icon" type="image/png" href="./images/favicon-32x32.png" sizes="32x32" />
+        <link rel="icon" type="image/png" href="./images/favicon-16x16.png" sizes="16x16" />
+        <title>Plants and Spiders — Night Garden</title>
     </head>
     <body>
-        <body style="background: black;">
-            <div id="overlay" class="game">
-                <button id="settings-button" class="button">Settings</button>
-                <button id="level" class="level-display hidden"></button>
-                <div id="score-counter" class="score-counter">
-                    <span id="score" class="score">0</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110.02095 56.48039">
-                        <defs></defs>
-                        <g id="Layer_2" data-name="Layer 2">
-                            <g id="Layer_2-2" data-name="Layer 2">
-                                <path class="cls-1" d="M1,16.98039v32H66.9a22,22,0,1,0,0-32Z" />
-                                <g id="Layer_2-3" data-name="Layer 2">
-                                    <g id="Layer_3" data-name="Layer 3">
-                                        <polygon
-                                            class="cls-2"
-                                            points="83.159 55.98 83.158 42.786 91.875 48.886 98.848 49.758 94.49 45.4 88.388 41.914 99.719 41.042 108.435 34.939 97.104 34.94 89.259 36.684 101.461 26.224 104.947 16.636 93.617 22.738 84.901 34.07 87.515 20.124 82.285 1.82 77.056 20.124 79.672 34.07 70.955 22.74 59.624 16.639 63.11 26.226 75.314 36.685 67.469 34.942 56.138 34.943 64.854 41.043 76.185 41.914 70.085 45.401 65.727 49.759 72.7 48.888 81.415 42.786 81.416 55.98 83.159 55.98"
-                                        />
-                                    </g>
-                                </g>
-                            </g>
-                        </g>
-                    </svg>
-                </div>
-                <div class="streak-container hidden" id="streak-container">
-                    <span id="streak" class="streak"></span>
-                </div>
-            </div>
-            <div id="gameOverScreen" class="screen hidden">
-                <div class="win hidden">
-                    <div class="score-container">
-                        <span id="score">0</span>
-                        <img src="/static/images/final-score.svg" class="image" alt="" />
-                    </div>
-                    <table id="stats" class="score-stats">
-                        <tr class="score-spiders">
-                            <td class="key">Points from spiders:</td><td class="value" id="score-spiders">34120</td>
-                        </tr>
-                        <tr class="score-plants">
-                            <td class="key">Points from plants:</td><td class="value" id="score-plants">312310</td>
-                        </tr>
-                        <tr class="score-streak">
-                            <td class="key">Longest killstreak:</td><td class="value" id="score-streak">20</td>
-                        </tr>
-                        <tr class="score-difficulty">
-                            <td class="key">Difficulty:</td><td class="value" id="score-difficulty" data-diff="NORMAL">Normal</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="lost hidden">
-                    <img src="/static/images/gameover.svg" class="image" alt="">
-                </div>
-                <button id="restart-button" class="button">Try again</button>
-                <span class="promo">Thanks for playing! You can see the code <a href="https://github.com/adamgiebl/PlantsAndSpiders/" target="_blank">here</a>.</span>
-            </div>
-            <div id="loadingScreen" class="screen">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.17236 61.32012">
-                    <defs></defs>
-                    <g id="Layer_2" data-name="Layer 2">
-                        <g id="Layer_3" data-name="Layer 3">
-                            <polygon
-                                class="cls-1"
-                                points="30.585 60.82 30.586 48.82 20.585 55.819 12.585 56.819 17.585 51.819 24.586 47.82 11.586 46.819 1.586 39.818 14.586 39.819 23.586 41.82 9.587 29.819 5.587 18.818 18.587 25.819 28.586 38.82 25.587 22.82 31.588 1.82 37.587 22.82 34.586 38.82 44.587 25.821 57.587 18.822 53.587 29.821 39.586 41.821 48.586 39.821 61.586 39.822 51.586 46.821 38.586 47.82 45.585 51.821 50.585 56.821 42.585 55.821 32.586 48.82 32.585 60.82 30.585 60.82"
-                            />
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div id="titleScreen" class="screen">
-                <div class="background"></div>
-                <img src="/static/images/SVG/logo.svg" class="logo" />
-                <div class="menu">
-                    <button class="button" id="continue-1">Continue</button>
-                </div>
-            </div>
-            <div id="settings" class="settings-modal hidden">
-                <button class="button close-button" id="close-modal">✖</button>
-                <label for="music">Music volume</label>
-                <input type="range" name="music" id="music-slider" min="0.0" max="1.0" value="0.5" step="0.01" />
-                <label for="fx">FX volume</label>
-                <input type="range" name="fx" id="fx-slider" min="0.0" max="1.0" value="0.5" step="0.01" />
-                <label for="diff" class="difficulty-label">Difficulty <small>(will restart the game)</small></label>
-                <div class="difficulty" id="difficulty-setting">
-                    <input type="radio" name="diff" id="easy" class="radio" value="EASY" />
-                    <label for="easy" class="button">Easy</label>
-                    <input type="radio" name="diff" id="normal" class="radio" value="NORMAL" checked />
-                    <label for="normal" class="button">Normal</label>
-                    <input type="radio" name="diff" id="hard" class="radio" value="HARD" />
-                    <label for="hard" class="button">Hard</label>
-                </div>
-            </div>
-            <div id="tutorialScreen" class="screen">
-                <div class="background"></div>
-                <span class="controls-heading">Controls</span>
-                <div class="controls">
-                    <img src="/static/images/tutorial/Controls.svg" alt="" />
-                </div>
-                <div class="tutorial">
-                    <div class="tutorial__box tutorial__box--1">
-                        <img src="/static/images/tutorial/tut1.svg" alt="" />
-                    </div>
-                    <div class="tutorial__box tutorial__box--2">
-                        <img src="/static/images/tutorial/tut2.svg" alt="" />
-                    </div>
-                    <div class="tutorial__box tutorial__box--3">
-                        <img src="/static/images/tutorial/tut3.svg" alt="" />
+        <canvas></canvas>
+
+        <!-- ------------------------------------------------------------- HUD -->
+        <div id="hud" class="hud hidden">
+            <div class="hud__top">
+                <div class="readout readout--sap">
+                    <img class="readout__icon" src="./icons/sap.svg" alt="Sap" />
+                    <div class="readout__body">
+                        <span id="sap-value" class="readout__value">0</span>
+                        <span id="sap-rate" class="readout__sub">+0/s</span>
                     </div>
                 </div>
-                <button id="continue-2" class="button">Play</button>
+
+                <div class="wave-meter">
+                    <div class="wave-meter__head">
+                        <span id="wave-label">Wave 1</span>
+                        <span id="wave-status" class="wave-meter__status"></span>
+                    </div>
+                    <div class="wave-meter__track"><i id="wave-fill"></i></div>
+                    <span id="garden-status" class="wave-meter__garden"></span>
+                </div>
+
+                <div id="combo" class="combo hidden">
+                    <span id="combo-value" class="combo__value">x1.0</span>
+                    <span class="combo__label">combo</span>
+                </div>
             </div>
-            <canvas></canvas>
-        </body>
-        <script async src="./src/main.js"></script>
+
+            <div id="last-chance" class="last-chance hidden">
+                <span>Garden lost in <b id="last-chance-timer">10</b>s — sow a seed!</span>
+            </div>
+
+            <div class="hud__bottom">
+                <button class="icon-button js-settings" title="Settings">⚙</button>
+                <div id="ammo" class="ammo"></div>
+                <p class="hints">
+                    <b>A</b>/<b>D</b> move · <b>Space</b> jump · <b>Click</b> shoot · <b>R</b> reload ·
+                    <b>E</b> sow / harvest
+                </p>
+            </div>
+        </div>
+
+        <!-- ------------------------------------------------------------ shop -->
+        <aside id="shop" class="shop hidden">
+            <header class="shop__head">
+                <h2 class="shop__title">Potting Shed</h2>
+                <div class="shop__balance">
+                    <img src="./icons/sap.svg" alt="Sap" />
+                    <span id="shop-balance">0</span>
+                </div>
+                <div id="shop-pots" class="shop__pots"></div>
+                <div class="shop__timer">
+                    <span id="shop-timer"></span>
+                    <button id="shop-start" class="button button--small">Start wave</button>
+                </div>
+            </header>
+            <div id="shop-grid" class="shop__grid"></div>
+        </aside>
+
+        <!-- --------------------------------------------------------- screens -->
+        <div id="loading-screen" class="screen screen--loading">
+            <svg viewBox="0 0 63.17236 61.32012" class="loader">
+                <polygon
+                    points="30.585 60.82 30.586 48.82 20.585 55.819 12.585 56.819 17.585 51.819 24.586 47.82 11.586 46.819 1.586 39.818 14.586 39.819 23.586 41.82 9.587 29.819 5.587 18.818 18.587 25.819 28.586 38.82 25.587 22.82 31.588 1.82 37.587 22.82 34.586 38.82 44.587 25.821 57.587 18.822 53.587 29.821 39.586 41.821 48.586 39.821 61.586 39.822 51.586 46.821 38.586 47.82 45.585 51.821 50.585 56.821 42.585 55.821 32.586 48.82 32.585 60.82 30.585 60.82"
+                />
+            </svg>
+            <p class="loading-text">Waking the garden…</p>
+        </div>
+
+        <div id="title-screen" class="screen hidden">
+            <div class="screen__backdrop"></div>
+            <img src="./images/SVG/logo.svg" class="logo" alt="Plants and Spiders" />
+            <p class="tagline">Grow it. Guard it. Do it all again, but better.</p>
+
+            <div class="menu">
+                <button id="play-button" class="button button--primary">Plant a season</button>
+                <button class="button js-greenhouse">Greenhouse</button>
+                <button id="how-to-button" class="button">How to play</button>
+                <button class="button js-settings">Settings</button>
+            </div>
+
+            <ul class="title-stats">
+                <li><img src="./icons/spore.svg" alt="" /><b id="title-spores">0</b> spores</li>
+                <li><img src="./icons/wave.svg" alt="" />best <b id="title-best">—</b></li>
+                <li><img src="./icons/pot.svg" alt="" /><b id="title-seasons">0</b> seasons</li>
+            </ul>
+        </div>
+
+        <div id="tutorial-screen" class="screen hidden">
+            <div class="screen__backdrop"></div>
+            <h2 class="screen__title">How the garden works</h2>
+
+            <div class="guide">
+                <article class="guide__card">
+                    <img src="./icons/fertilizer.svg" alt="" />
+                    <h3>1 · Plants make Sap</h3>
+                    <p>
+                        Every pot grows on its own and pays out Sap each second. The bigger a plant gets, the
+                        more it pays — a full bloom earns fifty times what a fresh sprout does.
+                    </p>
+                </article>
+                <article class="guide__card">
+                    <img src="./icons/damage.svg" alt="" />
+                    <h3>2 · Spiders eat Sap</h3>
+                    <p>
+                        Each wave they drop out of the dark and latch onto your plants, chewing growth straight
+                        back off. Shoot them: the crosshair ring shows your blast, the pips show your shells.
+                    </p>
+                </article>
+                <article class="guide__card">
+                    <img src="./icons/trimmer.svg" alt="" />
+                    <h3>3 · Cut the blooms</h3>
+                    <p>
+                        A plant in full bloom turns gold. Press <b>E</b> beside it to harvest: you bank a lump
+                        of Sap, the plant drops back a few stages, and every cut you ever make permanently
+                        raises what the whole garden earns. This is how a season really takes off.
+                    </p>
+                </article>
+                <article class="guide__card">
+                    <img src="./icons/turret.svg" alt="" />
+                    <h3>4 · Spend it between waves</h3>
+                    <p>
+                        The Potting Shed opens after every wave. Buy shotgun parts, garden upgrades, a magnet,
+                        even a scarecrow that shoots for you. Prices climb, so pick a lane.
+                    </p>
+                </article>
+                <article class="guide__card">
+                    <img src="./icons/spore.svg" alt="" />
+                    <h3>5 · Seasons compound</h3>
+                    <p>
+                        When the last pot goes bare the season ends and your score becomes Spores. Spend those in
+                        the Greenhouse for permanent bonuses that carry into every season after.
+                    </p>
+                </article>
+            </div>
+
+            <div class="controls-row">
+                <span><b>A</b> <b>D</b> move</span>
+                <span><b>Space</b> jump</span>
+                <span><b>Click</b> shoot</span>
+                <span><b>R</b> reload</span>
+                <span><b>E</b> sow / harvest</span>
+            </div>
+
+            <div class="menu menu--row">
+                <button id="tutorial-back" class="button">Back</button>
+                <button id="tutorial-continue" class="button button--primary">Start the season</button>
+            </div>
+        </div>
+
+        <div id="greenhouse-screen" class="screen hidden">
+            <div class="screen__backdrop"></div>
+            <h2 class="screen__title">Greenhouse</h2>
+            <p class="screen__subtitle">
+                Permanent upgrades, bought with Spores. They apply to every season from now on.
+            </p>
+            <div class="spore-balance">
+                <img src="./icons/spore.svg" alt="Spores" />
+                <span id="greenhouse-spores">0</span>
+            </div>
+            <div id="greenhouse-grid" class="greenhouse__grid"></div>
+            <div class="menu menu--row">
+                <button id="greenhouse-back" class="button button--primary">Back</button>
+                <button id="wipe-save" class="button button--danger">Erase progress</button>
+            </div>
+        </div>
+
+        <div id="season-screen" class="screen hidden">
+            <div class="screen__backdrop"></div>
+            <h2 class="screen__title">Season over</h2>
+            <p class="screen__subtitle">
+                You made it to wave <b id="season-wave">1</b>. The compost heap thanks you.
+            </p>
+
+            <div class="season-summary">
+                <div class="season-summary__headline">
+                    <span class="season-summary__score" id="season-score">0</span>
+                    <span class="season-summary__label">season score</span>
+                </div>
+                <div class="season-summary__spores">
+                    <img src="./icons/spore.svg" alt="" />
+                    <span id="season-spores">+0</span>
+                    <small>spores earned</small>
+                </div>
+            </div>
+
+            <table class="stats-table">
+                <tbody>
+                    <tr><td>Sap harvested</td><td id="season-sap">0</td></tr>
+                    <tr><td>Spiders squashed</td><td id="season-kills">0</td></tr>
+                    <tr><td>Accuracy</td><td id="season-accuracy">0%</td></tr>
+                    <tr><td>Best combo</td><td id="season-combo">x1.0</td></tr>
+                </tbody>
+            </table>
+            <p class="season-best" id="season-best"></p>
+
+            <div class="menu menu--row">
+                <button id="season-replay" class="button button--primary">Plant a new season</button>
+                <button class="button js-greenhouse">Spend spores</button>
+                <button id="season-menu" class="button">Main menu</button>
+            </div>
+        </div>
+
+        <div id="settings-modal" class="modal hidden">
+            <button id="settings-close" class="icon-button modal__close">✖</button>
+            <h2 class="modal__title">Settings</h2>
+
+            <label for="music-slider">Music</label>
+            <input type="range" id="music-slider" min="0" max="1" step="0.01" value="0.45" />
+
+            <label for="fx-slider">Effects</label>
+            <input type="range" id="fx-slider" min="0" max="1" step="0.01" value="0.6" />
+
+            <p class="modal__note">
+                Progress saves to this browser automatically. Spores and Greenhouse upgrades survive between
+                seasons; everything else resets when a season ends.
+            </p>
+        </div>
+
+        <script type="module" src="/src/main.js"></script>
     </body>
 </html>

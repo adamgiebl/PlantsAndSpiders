@@ -1,38 +1,29 @@
-import { GameLoop } from './gameLoop'
-import config from '/static/manifests/gameConfig.json'
 import './styles/style.scss'
 
-const titleScreen = document.querySelector('#titleScreen')
-const tutorialScreen = document.querySelector('#tutorialScreen')
-titleScreen.addEventListener('click', () => {
-    titleScreen.classList.add('hidden')
+import { game } from './game/Game'
+import { screens } from './ui/screens'
+import { audioPlayer } from './audio/AudioPlayer'
 
-    tutorialScreen.addEventListener('click', () => {
-        tutorialScreen.classList.add('hidden')
+const loadingScreen = document.querySelector('#loading-screen')
 
-        GameLoop(config).then(startGame => {
-            console.log('All systems are go!')
-            startGame()
-        })
-    })
+const boot = async () => {
+    // the browser will not let us make noise until the player has clicked once
+    const unlock = () => audioPlayer.resume()
+    window.addEventListener('pointerdown', unlock, { once: true })
+    window.addEventListener('keydown', unlock, { once: true })
+
+    // the small effects block boot; the music arrives on its own time
+    await Promise.all([audioPlayer.loadCore(), game.load()])
+    audioPlayer.loadDeferred()
+
+    // handy from the console, and what the playtest harness drives
+    window.__game = game
+
+    loadingScreen.classList.add('hidden')
+    screens.showTitle()
+}
+
+boot().catch(error => {
+    console.error(error)
+    loadingScreen.innerHTML = `<p class="loading-text loading-text--error">The garden refused to load.<br><small>${error.message}</small></p>`
 })
-
-/*features:
-- walk up to a plant to grow
-- shadows undercharacters
-- 
-*/
-
-/* 
-    GAME IDEA:
-    - player starts with planting plants
-    - spiders are coming towards your plants and want to eat them
-    - protect plants against spiders by shooting them
-    - plants grow every round
-    - spider touching a plant will cause the plant losing one growth cycle thus becoming smaller
-    - there will be more spiders and they will be faster or smaller each round (making them harder to hit)
-    - each spider picks one of the plants to attack at the beginning of his journey
-    - you get points subtracted every time you miss a shot
-    - collect plants at the end after 4 rounds, your score depends on how much of your plants is left
-    - best achievable score is when all plants are fully grown after 4 rounds and you have missed no shots
-*/

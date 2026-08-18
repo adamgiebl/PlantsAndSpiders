@@ -1,0 +1,20 @@
+{
+    "potImageURL": "images/Pot.png",
+    "potMargin": 190,
+    "stageImages": [
+        "plants/Plant1.svg",
+        "plants/Plant2.svg",
+        "plants/Plant3.svg",
+        "plants/Plant4.svg",
+        "plants/Plant5.svg",
+        "plants/Plant6.svg"
+    ],
+    "stageSizes": [
+        { "width": 110, "height": 113 },
+        { "width": 143, "height": 178 },
+        { "width": 176, "height": 257 },
+        { "width": 208, "height": 352 },
+        { "width": 248, "height": 410 },
+        { "width": 290, "height": 470 }
+    ]
+}

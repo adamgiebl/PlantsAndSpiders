@@ -1,0 +1,358 @@
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 4vh 5vw;
+    overflow-y: auto;
+    background: var(--ink);
+    cursor: default;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/title-background.png');
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.22) blur(5px) saturate(0.8);
+        z-index: -1;
+    }
+
+    &__title {
+        font-family: var(--display);
+        font-size: clamp(30px, 4.4vw, 56px);
+        letter-spacing: 0.05em;
+        color: var(--leaf);
+        text-align: center;
+    }
+
+    &__subtitle {
+        max-width: 620px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    &--loading {
+        z-index: 20;
+        background: var(--ink);
+    }
+}
+
+.loader {
+    width: clamp(70px, 7vw, 110px);
+    fill: none;
+    stroke: var(--leaf);
+    stroke-width: 2;
+    stroke-dasharray: 400;
+    animation: dash 2.6s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: 800;
+    }
+}
+
+.loading-text {
+    font-family: var(--display);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--muted);
+
+    &--error {
+        color: var(--danger);
+        text-align: center;
+        line-height: 1.6;
+    }
+}
+
+/* ------------------------------------------------------------------- title */
+
+.logo {
+    width: min(560px, 74vw);
+    filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.6));
+}
+
+.tagline {
+    font-family: var(--display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--muted);
+    margin-top: -6px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+
+    &--row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+.title-stats {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    img {
+        width: 20px;
+        height: 20px;
+        opacity: 0.85;
+    }
+
+    b {
+        font-family: var(--display);
+        font-size: 17px;
+        color: var(--text);
+    }
+}
+
+/* -------------------------------------------------------------- how to play */
+
+.guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 12px;
+    width: min(1300px, 96vw);
+
+    &__card {
+        padding: 16px 18px;
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: var(--radius);
+
+        img {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-family: var(--display);
+            font-size: 17px;
+            letter-spacing: 0.03em;
+            margin-bottom: 6px;
+            color: var(--leaf);
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+    }
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+
+    b {
+        display: inline-block;
+        min-width: 22px;
+        text-align: center;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        padding: 2px 7px;
+        margin-right: 3px;
+    }
+}
+
+/* -------------------------------------------------------------- greenhouse */
+
+.spore-balance {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 34px;
+    color: #c9aaff;
+
+    img {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.greenhouse__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    width: min(1080px, 94vw);
+}
+
+.card--meta {
+    grid-template-columns: 38px 1fr auto;
+    padding: 12px;
+
+    .card__icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .card__cost {
+        color: #c9aaff;
+    }
+
+    &.card--affordable {
+        border-left-color: #a77dff;
+    }
+}
+
+/* ------------------------------------------------------------ season  over */
+
+.season-summary {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 40px;
+    background: var(--panel);
+    border: 2px solid var(--edge);
+    border-radius: var(--radius);
+
+    &__headline {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__score {
+        font-family: var(--display);
+        font-size: clamp(44px, 6vw, 76px);
+        line-height: 1;
+        color: var(--sap);
+    }
+
+    &__label {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 4px;
+    }
+
+    &__spores {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-size: 40px;
+        color: #c9aaff;
+
+        img {
+            width: 34px;
+            height: 34px;
+        }
+
+        small {
+            font-family: var(--body);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+    }
+}
+
+.stats-table {
+    border-collapse: collapse;
+    font-size: 14px;
+
+    td {
+        padding: 5px 18px;
+        color: var(--muted);
+
+        &:last-child {
+            font-family: var(--display);
+            font-size: 18px;
+            color: var(--text);
+            text-align: right;
+        }
+    }
+}
+
+.season-best {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ----------------------------------------------------------------- settings */
+
+.modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    width: min(520px, 92vw);
+    padding: 30px 34px 26px;
+    background: var(--panel);
+    border: 2px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    cursor: default;
+
+    &__title {
+        font-family: var(--display);
+        font-size: 26px;
+        letter-spacing: 0.05em;
+        margin-bottom: 18px;
+    }
+
+    &__close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+    &__note {
+        margin-top: 18px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+    }
+
+    label {
+        display: block;
+        font-family: var(--display);
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+    }
+
+    input[type='range'] {
+        margin-bottom: 26px;
+    }
+}

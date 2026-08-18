@@ -76,3 +76,5 @@ firebase.json
 
 #screenshots of game
 screenshots/
+# macOS
+.DS_Store
